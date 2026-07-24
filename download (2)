@@ -1,0 +1,49 @@
+# Data sources and access status
+
+| Series | Source | Freq | Status |
+|---|---|---|---|
+| Nominal zero-coupon curve (5/10/15y) | GSW, Fed Board `feds200628` | Daily | PUBLIC |
+| TIPS zero-coupon curve (5/10/15y) | GSW (2010), Fed Board `feds200805` | Daily | PUBLIC |
+| DKW decomposition output | Fed Board, "Tips from TIPS: Update and Discussions" | Daily | PUBLIC (output only) |
+| DKW model parameters / state space | Board internal | - | **WALLED** |
+| Intraday 5-min Treasury yields | Bloomberg | 5-min | **PAID** |
+| PredictIt Georgia runoff prices | PredictIt; public API discontinued | Daily/intraday | **UNRELIABLE** |
+| IB deficit forecast cross-section | Hand-collected by Hazell & Hobler (2025) | Cross-section | **WALLED** |
+| CBO 5y-ahead debt projections 1985-2025 | CBO archive; or PRZ Dataverse | Semiannual | PUBLIC, hand-collection |
+| Fed Treasury holdings | H.4.1; pre-2018Q2 from Fries (2018) | Quarterly | PUBLIC |
+| Foreign official Treasury holdings | Z.1 via FRED | Quarterly | PUBLIC |
+| 10y inflation expectations (PTR) | FRB/US database | Quarterly | PUBLIC |
+| Nominal GDP | BEA via FRED | Quarterly | PUBLIC |
+
+## The paper's own replication package does not exist publicly
+
+Verified: the FEDS landing page for 2026-031 lists exactly one file, the paper PDF, with
+no supplementary materials, code, or data links. Fed in Print's record likewise lists a
+single PDF. Skaperdas's personal site hosts no files.
+
+Footnote 6 is the sole mention and refers only to the unshown 25th/75th percentile
+sensitivity. There is no data availability statement. FEDS has no binding deposit policy.
+**Do not go looking for it again.**
+
+## A replication package is not an R package
+
+Nothing to `install.packages()`. It is a zip someone deposited to satisfy a journal.
+Expect Stata, sometimes Matlab. You want their *derived data*, not their code, since you
+are rewriting the estimation in R:
+
+```r
+prz <- haven::read_dta("prz_restat_2026/data/derived/analysis.dta")
+```
+
+Common failure modes: hardcoded absolute paths; proprietary series replaced by stubs;
+variable names meaningless without the do-file that built them; derived data present but
+construction code missing. Budget a day for archaeology.
+
+## Harvest order
+
+1. **Plante, Richter & Zubairy (2026), ReStat** - Harvard Dataverse. Mandatory deposit.
+   Direct parent of equation (2). Should supply most of the Table 3 dataset.
+2. **Mian, Straub & Sufi, AER (2025)** - packaged. Same runoff window in the appendix.
+3. **Ehrlich, Kay & Thapar, AER: Insights** - packaged. Also Dallas Fed WP 2539.
+4. **Hazell & Hobler (2025), LSE WP** - not journal-bound, no guarantee. Only realistic
+   public route to the IB cross-section.

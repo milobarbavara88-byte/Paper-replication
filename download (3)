@@ -1,0 +1,43 @@
+# Decisions log
+
+Every choice the paper leaves underdetermined. Each needs a decision, a justification,
+and a sensitivity. In a replication this file is often worth as much as the results.
+
+Format: one bullet per line, initialled, dated. Line-per-bullet makes merge conflicts
+trivial to resolve.
+
+## Open
+
+- [ ] **7. Which r\* object.** DKW output contains both the average expected real short
+  rate over the 5-15y window and an asymptotic r\*. Footnote 1 of the paper points to the
+  asymptotic object; the table header "Exp. r\*" points to the horizon average. BLOCKS
+  EVERYTHING DOWNSTREAM. Asked the authors on [date]. -- [initials]
+- [ ] **6. CBO vintage list.** N=84 over Feb 1985-Jan 2025 implies ~85 releases. Record
+  the exact list once fixed. -- [initials]
+- [ ] **2. Placebo p-values one- or two-sided.** Run both. -- [initials]
+- [ ] **3. Does the placebo shock carry the 0.5 prior factor.** -- [initials]
+- [ ] **4a. Table 2 levels or differences.** N=18 is evidence for levels. -- [initials]
+- [ ] **4b. Newey-West lag length in Table 2.** -- [initials]
+- [ ] **5. vcovHC type in Table 3.** HC0-HC3 differ meaningfully at N=84. -- [initials]
+
+## Decided
+
+- [x] **1. Shock divisor.** Baseline 2.0pp of GDP, from footnote 7 ($900bn = 4pp, so the
+  50% surprise = 2.0pp exactly). The introduction's "~2.1 per cent" is carried as
+  `SHOCK_PP_SENSITIVITY`. Moves every Table 1 number by ~5%. -- [initials, date]
+
+## Deviations from the paper (NOVELTIES)
+
+- [ ] N1 - extend Table 3 through 2026, test for structural break
+- [ ] N2 - recover suppressed inflation-expectation and inflation-risk-premium columns
+- [ ] N3 - band of independently constructed shock sizes rather than a point
+- [ ] N4 - block bootstrap and COVID-excluded null
+- [ ] N5 - re-decompose under ACM / Kim-Wright, test model-dependence
+- [ ] N6 - Treasury futures rather than cash for the intraday window (if attempted)
+
+## Correspondence log
+
+| Date | To | Asked | Reply |
+|---|---|---|---|
+|  | Diercks / Skaperdas | 4 questions (r\* object, GDP denominator, NW lag + levels/diffs, CBO vintages) |  |
+|  | Hazell | IB deficit forecast cross-section |  |

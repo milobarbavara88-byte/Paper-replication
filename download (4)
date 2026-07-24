@@ -1,0 +1,23 @@
+# ==============================================================================
+# 12_novelty2_components.R
+# NOVELTY 2 -- RECOVER THE TWO COLUMNS THE PAPER DELETED.
+# OWNER: A
+#
+# WHY. The paper reports expected r* and the real term premium but suppresses
+# the expected-inflation and inflation-risk-premium responses (footnote 5),
+# deferring to Hazell & Hobler on inflation. The DKW output gives all four, so
+# running the same regression on the missing two costs nothing and closes the
+# decomposition arithmetically: the four components should sum to the nominal
+# response.
+#
+# Doubles as a diagnostic. If they do not sum, the DKW data are misaligned --
+# most likely decisions-log item 7.
+# ==============================================================================
+source("R/00_setup.R")
+semi <- readRDS(file.path(PATH_DERIVED, "semi_panel.rds"))
+
+rhs <- "d_debt5_gdp + d_fed_hold_gdp + d_foreign_hold_gdp + d_pi10"
+m4 <- lm(as.formula(paste("d_pi_5f10  ~", rhs)), data = semi)
+m5 <- lm(as.formula(paste("d_irp_5f10 ~", rhs)), data = semi)
+
+# TODO: assert that b_rstar + b_rtp + b_pi + b_irp ~= b_nominal
